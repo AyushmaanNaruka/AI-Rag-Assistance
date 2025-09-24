@@ -1,0 +1,39 @@
+# pyproject.toml
+#
+# Fix context:
+# - pip install -e . failed with TOMLDecodeError due to a triple-quoted header.
+# - TOML does not allow Python-style docstrings; use # comments instead.
+#
+# Why this fixes Windows editable installs:
+# - A valid pyproject allows pip/setuptools to build an editable distribution without errors.
+# - We keep install requirements lightweight to avoid native build tools by default.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-rag-assistant"
+version = "0.0.1"
+description = "Local, zero-budget agentic RAG assistant"
+authors = [{name = "Your Team"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["rag", "retrieval", "local", "faiss", "chroma", "pdf"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+# Keep install requirements empty/lightweight by default.
+# Optional heavy deps live in optional-requirements.txt to avoid MSVC/CMake.
+
+[tool.setuptools]
+packages = [
+  "ingestion",
+]
+
+[project.urls]
+Homepage = "https://example.com"

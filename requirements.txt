@@ -1,0 +1,30 @@
+# Lightweight defaults for Windows (no native build tools required)
+#
+# Why: Avoid MSVC/CMake errors from native wheels (llama-cpp-python, chroma-hnswlib).
+# Heavy deps are moved to optional-requirements.txt.
+#
+# Developer note:
+# - Install base deps: pip install -r requirements.txt
+# - Optional extras:   pip install -r optional-requirements.txt
+
+# Core (pure Python or prebuilt wheels)
+langchain==0.2.16
+sentence-transformers==3.1.1
+transformers==4.44.2
+accelerate==0.34.2
+
+# PDF ingestion (both have Windows wheels)
+pdfplumber==0.11.4
+pymupdf==1.24.9
+
+# CLI/UI and utilities
+typer==0.12.5
+streamlit==1.38.0
+rich==13.8.1
+tqdm==4.66.5
+orjson==3.10.7
+python-dotenv==1.0.1
+
+# Testing
+pytest==8.3.2
+pytest-cov==5.0.0

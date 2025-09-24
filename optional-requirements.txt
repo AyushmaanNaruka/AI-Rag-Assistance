@@ -1,0 +1,23 @@
+"""
+Optional native-heavy packages (install only if you have MSVC/CMake or are on a platform with prebuilt wheels).
+
+Original error addressed:
+- ERROR: Could not build wheels for llama-cpp-python, chroma-hnswlib
+- CMake Error ... 'nmake' ... Microsoft Visual C++ 14.0 or greater is required.
+
+Why:
+- Keep the default installation lightweight; only install these when you intentionally enable native builds.
+
+Developer note (Windows):
+- See scripts/install_optional_tools.ps1 for guidance on installing Visual Studio Build Tools.
+- Then run: pip install -r optional-requirements.txt
+"""
+
+# Vector stores & LLM backends that may require native toolchains
+faiss-cpu==1.8.0.post1
+chromadb==0.5.5
+chroma-hnswlib==0.7.6
+llama-cpp-python==0.2.90
+
+# Optional local LLM wrapper
+#gpt4all==2.8.2
