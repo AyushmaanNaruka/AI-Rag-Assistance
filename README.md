@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🤖 Agentic RAG Assistant
 
 <div align="center">
@@ -606,3 +607,6 @@ _No cloud required • No API keys needed • Your data stays yours_
 [⬆️ Back to Top](#-agentic-rag-assistant)
 
 </div>
+=======
+# Agentic-RAG-Assistant
+>>>>>>> 33237054d2540db74b3e45fe7266c1b87765ea1b
