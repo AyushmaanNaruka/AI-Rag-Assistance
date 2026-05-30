@@ -22,6 +22,7 @@ dist/
 
 # Data / cache
 cache/
+.cache/
 .embeddings_cache/
 vectorstores/
 logs/

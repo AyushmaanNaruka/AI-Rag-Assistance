@@ -1,0 +1,182 @@
+# Sample Prompts for Agentic RAG Assistant
+
+This file contains example queries that demonstrate the assistant's capabilities across different tools and output formats.
+
+===============================================================================
+BASIC FUNCTIONALITY EXAMPLES
+===============================================================================
+
+--------- Summarization Examples ---------
+
+Basic Summarization:
+"Summarize the key findings from the documents"
+"What are the main points from the uploaded files?"
+"Give me a brief overview of the content"
+"Provide a summary of the research data"
+
+Length-Specific Requests:
+"Give me a short summary of the project status"
+"Provide a detailed comprehensive analysis"
+"Create a brief tldr of the quarterly report"
+"I need a thorough breakdown of the technical specifications"
+
+--------- Slack Formatting Examples ---------
+
+"Send this as a slack update to the team"
+"Format this for our daily standup"
+"Create a short slack message about the project status"
+"Give me a quick slack update on the quarterly results"
+"Post this to the engineering channel"
+
+--------- Email Formatting Examples ---------
+
+"Write this as an email to management"
+"Format this as a formal email to stakeholders"
+"Create an executive summary email"
+"Send this as an update to the leadership team"
+"Draft an email about the project milestones with subject line"
+
+--------- Direct Retrieval ---------
+
+"What does the document say about implementation timeline?"
+"Find information about budget allocation"
+"What are the technical requirements mentioned?"
+"Show me the performance metrics from the report"
+
+===============================================================================
+ASSIGNMENT-SPECIFIC EXAMPLES
+===============================================================================
+
+--------- Direct Retrieval ---------
+
+"What are the main benefits of AI in healthcare according to the report?"
+"Summarize the policy recommendations."
+
+--------- Cross-Section Queries ---------
+
+"Compare the benefits and challenges of AI as outlined in the report."
+"Which risks are related to AI and security?"
+
+--------- Formatting Tools ---------
+
+"Format the conclusion as an email update for executives."
+"Provide a Slack-style summary of the challenges section."
+
+--------- Summarization ---------
+
+"Summarize the entire report in under 200 words."
+"Give me a bulleted summary of all sections."
+
+===============================================================================
+ADVANCED USE CASES
+===============================================================================
+
+--------- Context-Aware Queries ---------
+
+"Based on the financial data, what should I tell the investors?"
+"How should I communicate the delays to the client?"
+"What's the best way to present these findings to the board?"
+"Create talking points for the quarterly review meeting"
+
+--------- Multi-Document Analysis ---------
+
+"Compare the recommendations across all uploaded documents"
+"What are the common themes in the research papers?"
+"Identify conflicting information between the reports"
+"Synthesize insights from the technical and business documents"
+
+--------- Business Communication ---------
+
+"Draft a project status update for the CEO"
+"Create a technical brief for the engineering team"
+"Write a client-facing summary of the deliverables"
+"Prepare a risk assessment email for stakeholders"
+
+===============================================================================
+TESTING AND VALIDATION PROMPTS
+===============================================================================
+
+--------- Controller Testing ---------
+
+Test email detection:
+"Write an email about this to john@company.com with subject Project Update"
+"Send this to leadership as a formal email"
+
+Test Slack detection:
+"Post this to slack"
+"Quick slack update needed"
+
+Test summarization:
+"Summarize this content"
+"Give me the key points"
+
+Test clarification (when no context):
+"What is machine learning?"
+"Explain quantum computing"
+
+--------- Edge Cases ---------
+
+"Format this as both an email AND a slack message"
+"Summarize but make it sound urgent"
+"Create a technical summary for non-technical audience"
+"What if there's conflicting information in the documents?"
+
+===============================================================================
+REAL-WORLD SCENARIOS
+===============================================================================
+
+--------- Healthcare/Medical Reports ---------
+"What are the treatment recommendations for this condition?"
+"Summarize the clinical trial results for the board meeting"
+"Format the safety data as an email to the regulatory team"
+
+--------- Business Analysis ---------
+"What are the market trends according to the research?"
+"Create a competitive analysis summary for slack"
+"Draft an email about the quarterly performance to investors"
+
+--------- Technical Documentation ---------
+"Explain the system architecture in simple terms"
+"What are the security requirements mentioned?"
+"Create a deployment guide summary for the ops team"
+
+--------- Policy and Compliance ---------
+"What are the new regulatory requirements?"
+"Summarize the compliance audit findings"
+"Format the policy changes as an executive briefing"
+
+===============================================================================
+USAGE TIPS
+===============================================================================
+
+1. Start with simple queries to test basic functionality
+2. Use specific keywords like "email", "slack", "summarize" to trigger tools
+3. Include context about audience (executives, team, clients) for better formatting
+4. Try both short and long queries to test different response styles
+5. Test edge cases where no relevant context exists
+6. Experiment with different document types and content lengths
+
+===============================================================================
+EXPECTED OUTPUTS
+===============================================================================
+
+Each query should return:
+
+- A formatted response (summary, email, or slack message)
+- Source information (document name, page/section, confidence score)
+- Tool used (summarizer, email_formatter, slack_formatter, clarify)
+- Metadata about the retrieval process
+
+Example successful output format:
+{
+"answer": "[Formatted response text]",
+"tool_used": "summarizer",
+"sources": [
+{
+"text": "[Relevant chunk]",
+"metadata": {"filename": "doc.pdf", "page": 1},
+"chunk_id": "chunk_001",
+"score": 0.85
+}
+]
+}
